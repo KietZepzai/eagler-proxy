@@ -34,12 +34,17 @@ wss.on('connection', (client) => {
   });
 
   client.on('message', (msg, isBinary) => {
-    if (target.readyState === WebSocket.OPEN) target.send(msg, { binary: isBinary });
-    else if (target.readyState === WebSocket.CONNECTING) queue.push({ msg, isBinary });
+    if (target.readyState === WebSocket.OPEN) {
+      target.send(msg, { binary: isBinary });
+    } else if (target.readyState === WebSocket.CONNECTING) {
+      queue.push({ msg, isBinary });
+    }
   });
 
   target.on('message', (msg, isBinary) => {
-    if (client.readyState === WebSocket.OPEN) client.send(msg, { binary: isBinary });
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(msg, { binary: isBinary });
+    }
   });
 
   client.on('close', () => target.close());
