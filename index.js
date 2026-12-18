@@ -2,7 +2,7 @@ const WebSocket = require('ws');
 const wss = new WebSocket.Server({ port: process.env.PORT || 8080 });
 
 wss.on('connection', (client) => {
-  const target = new WebSocket('ws://psychic-scientists.tun.ply.gg');
+  const target = new WebSocket('ws://psychic-corridor.tun.ply.gg');
   client.on('message', (msg, isBinary) => {
     if (target.readyState === WebSocket.OPEN) target.send(msg, { binary: isBinary });
   });
